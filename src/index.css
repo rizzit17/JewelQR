@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1a1a2e;
+  --color-accent-gold: #c9a84c;
+  --color-accent-light-gold: #f0d060;
+  --color-surface: #0f0f1a;
+  --color-card: #16213e;
+  --color-text-primary: #f5f0e8;
+  --color-text-muted: #8b9ab5;
+  --color-success: #4ade80;
+  --color-error: #f87171;
+  --color-border: rgba(201, 168, 76, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface font-sans text-text antialiased;
+  min-width: 320px;
+  background-image:
+    linear-gradient(rgba(15, 15, 26, 0.97), rgba(15, 15, 26, 0.97)),
+    linear-gradient(135deg, rgba(201, 168, 76, 0.06), transparent 35%),
+    linear-gradient(315deg, rgba(240, 208, 96, 0.05), transparent 40%),
+    radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.08) 0 2px, transparent 2px),
+    radial-gradient(circle at 80% 80%, rgba(240, 208, 96, 0.06) 0 2px, transparent 2px);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 76, 0.5) rgba(22, 33, 62, 0.3);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(22, 33, 62, 0.3);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.5);
+  border-radius: 999px;
+}
+
+input,
+select,
+textarea,
+button {
+  @apply outline-none;
+}
+
+.luxury-input {
+  @apply h-11 w-full rounded-2xl border border-border px-4 text-sm text-text placeholder:text-muted transition focus:border-accent focus:ring-2;
+  background-color: rgba(26, 26, 46, 0.6);
+  --tw-ring-color: rgba(201, 168, 76, 0.4);
+}
+
+.luxury-button {
+  @apply inline-flex min-h-11 items-center justify-center rounded-2xl bg-gold-gradient px-5 py-3 text-sm font-semibold text-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70;
+}
+
+.section-shell {
+  @apply rounded-3xl border border-border shadow-soft backdrop-blur;
+  background-color: rgba(22, 33, 62, 0.8);
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.7), transparent);
+}

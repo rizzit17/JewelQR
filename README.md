@@ -383,7 +383,7 @@ dist/
 | Field | Detail |
 |-------|--------|
 | Faculty | Dr. Thanuja R |
-| Course | BCSE301P — Web Technologies |
+| Course | BCSE301P - Software Engineering |
 | Institution | VIT Vellore |
 | Semester | Winter Semester 2025–26 |
 

@@ -1,209 +1,160 @@
-# JewelQR
+<div align="center">
+
+<img src="https://img.shields.io/badge/JewelQR-Premium%20Jewelry%20Management-gold?style=for-the-badge&logo=qrcode&logoColor=black" alt="JewelQR Banner" />
+
+# ✦ JewelQR
+
 ### Jewelry QR Composition, Cloud Inventory & Dynamic Pricing System
 
-A premium full-stack web application for jewelry retailers in India to manage inventory, generate QR-based composition tags, and calculate dynamic jewelry pricing in real time.
+*A premium full-stack web application for jewelry retailers — built for VIT Vellore, Winter Semester 2025–26.*
+
+<br/>
+
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-EF0090?style=flat-square&logo=framer&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=flat-square&logo=vercel)
+
+</div>
 
 ---
 
-## Project Overview
+## 📖 Overview
 
-JewelQR is designed as a real business tool for jewelry stores. It combines luxury-inspired UI with cloud-based inventory management and transparent pricing workflows.
+**JewelQR** is a real-world business tool designed for jewelry retailers in India. It combines a luxury-inspired dark dashboard UI with cloud-based inventory management, QR-linked jewelry tagging, and transparent live pricing workflows.
 
-The platform allows:
-- Admins to manage rates and monitor inventory
-- Staff to create jewelry items and generate QR codes
-- Customers to scan QR codes and view jewelry composition with live price calculation
+The platform serves three user roles:
+
+| Role | Capability |
+|------|-----------|
+| 🔑 **Admin** | Manage rates, monitor inventory, view & print QR codes |
+| 🛠 **Staff** | Create jewelry items, generate QR tags, view history |
+| 👁 **Customer** | Scan QR codes, view composition, calculate live price |
 
 ---
 
-## Key Features
+## ✨ Features
 
-### Admin Features
-- Secure admin login with Firebase Authentication
-- Dashboard with live inventory statistics
-- Real-time rate management for:
-  - Gold rate
-  - Real diamond rate
-  - CVD diamond rate
-  - Making charges
-  - Tax percentage
-- Inventory overview with search and pagination
-- QR modal for viewing, downloading, and printing item QR codes
+### 🔑 Admin
+- Secure login via Firebase Authentication
+- Live dashboard with inventory statistics
+- Real-time rate management: Gold, Real Diamond, CVD Diamond, Making Charges, Tax
+- Searchable & paginated inventory view
+- QR modal — view, download, and print item QR codes
 
-### Staff Features
-- Secure staff login using the same login page
-- Jewelry item creation form
-- Support for:
-  - Category
-  - Gold purity
-  - Gold weight
-  - Multiple diamonds
-  - Real / CVD classification
-- Automatic SKU generation
-- Instant QR code generation
-- QR download as PNG
-- View previously created items
+### 🛠 Staff
+- Secure staff login (shared login page)
+- Jewelry item creation with category, purity, weight, diamond type
+- Auto SKU generation (`JQ-YYYY-XXXXX`)
+- Instant QR code generation & PNG download
+- History view of previously created items
 
-### Customer Features
-- Public scan page without login
-- QR scan using camera
-- Manual SKU input fallback
+### 👁 Customer (Public)
+- No login required
+- QR scan via camera or manual SKU entry
 - Jewelry composition display
-- Market rate input for live valuation
-- Price breakdown including:
-  - Gold value
-  - Diamond value
-  - Making charges
-  - Tax
-  - Total price
+- Live valuation with custom market rate input
+- Full price breakdown: Gold · Diamond · Making · Tax · Total
 
 ---
 
-## Tech Stack
+## 🛠 Tech Stack
 
-### Frontend
-- React 18
-- Vite
-- Tailwind CSS
-- React Router v6
-- Framer Motion
-- Lucide React
-- React Hot Toast
-
-### Backend / Database
-- Firebase Firestore
-- Firebase Authentication
-
-### QR Features
-- `qrcode.react`
-- `html5-qrcode`
+| Layer | Tools |
+|-------|-------|
+| **Frontend** | React 18, Vite, Tailwind CSS, React Router v6 |
+| **Animations** | Framer Motion |
+| **Icons / UI** | Lucide React, React Hot Toast |
+| **Backend / DB** | Firebase Firestore, Firebase Authentication |
+| **QR** | `qrcode.react`, `html5-qrcode` |
+| **Deployment** | Vercel |
 
 ---
 
-## UI / UX Design Highlights
-- Luxury jewelry inspired dark dashboard aesthetic
-- Gold-accent visual system
-- Elegant typography using:
-  - Playfair Display
-  - DM Sans
-  - JetBrains Mono
-- Mobile-first responsive design
-- Sidebar for admin on desktop
-- Drawer behavior on mobile
-- Smooth page transitions with Framer Motion
-- Skeleton loaders for async data
-- Premium scan page reveal animations
-- Gold border glow cards
-- Toast notifications for actions and errors
-
----
-
-## Folder Structure
+## 🗂 Folder Structure
 
 ```bash
 src/
 ├── components/
-│   ├── auth/
-│   │   ├── LoginForm.jsx
-│   │   └── ProtectedRoute.jsx
-│   ├── admin/
-│   │   ├── AdminSidebar.jsx
-│   │   ├── DashboardStats.jsx
-│   │   ├── RateManager.jsx
-│   │   └── InventoryList.jsx
-│   ├── staff/
-│   │   ├── ItemCreationForm.jsx
-│   │   └── QRCodeDisplay.jsx
-│   ├── customer/
-│   │   ├── QRScanner.jsx
-│   │   ├── CompositionCard.jsx
-│   │   ├── PriceCalculator.jsx
-│   │   └── PriceBreakdownCard.jsx
-│   └── shared/
-│       ├── Navbar.jsx
-│       ├── LoadingSkeleton.jsx
-│       ├── GoldBorderCard.jsx
-│       └── PageTransition.jsx
+│   ├── auth/           # LoginForm, ProtectedRoute
+│   ├── admin/          # Sidebar, DashboardStats, RateManager, InventoryList
+│   ├── staff/          # ItemCreationForm, QRCodeDisplay
+│   ├── customer/       # QRScanner, CompositionCard, PriceCalculator, PriceBreakdownCard
+│   └── shared/         # Navbar, LoadingSkeleton, GoldBorderCard, PageTransition
 ├── pages/
 │   ├── LoginPage.jsx
-│   ├── admin/
-│   │   ├── AdminDashboard.jsx
-│   │   ├── RateManagement.jsx
-│   │   └── shared.js
-│   ├── staff/
-│   │   └── StaffPanel.jsx
-│   └── customer/
-│       └── ScanPage.jsx
-├── firebase/
-│   ├── config.js
-│   ├── auth.js
-│   ├── firestore.js
-│   └── seedData.js
-├── hooks/
-│   ├── useAuth.jsx
-│   └── useInventory.js
-├── utils/
-│   ├── skuGenerator.js
-│   ├── priceCalculator.js
-│   └── validators.js
+│   ├── admin/          # AdminDashboard, RateManagement
+│   ├── staff/          # StaffPanel
+│   └── customer/       # ScanPage
+├── firebase/           # config, auth, firestore, seedData
+├── hooks/              # useAuth, useInventory
+├── utils/              # skuGenerator, priceCalculator, validators
 └── App.jsx
-Environment Variables
-Create a .env file in the root of the project and add:
+```
 
-env
+---
 
+## ⚡ Getting Started
+
+### 1. Clone & Install
+
+```bash
+git clone https://github.com/your-username/JewelQR.git
+cd JewelQR
+npm install
+```
+
+### 2. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
 VITE_FIREBASE_API_KEY=your_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
 VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 VITE_FIREBASE_APP_ID=your_app_id
-A sample file is already included as:
+```
 
-txt
+> A `.env.example` file is included in the repository for reference.
 
-.env.example
-Firebase Setup
-1. Create a Firebase Project
-Go to Firebase Console and create a new project.
+### 3. Run Locally
 
-2. Add a Web App
-Inside your Firebase project:
+```bash
+npm run dev       # Start dev server
+npm run build     # Production build
+npm run preview   # Preview production build
+```
 
-Open Project Settings
-Scroll to Your apps
-Add a Web App
-Copy the config values into your local .env
-3. Enable Authentication
-Go to:
+---
 
-txt
+## 🔥 Firebase Setup
 
-Firebase Console -> Authentication -> Sign-in method
-Enable:
+### Step 1 — Create a Firebase Project
+Go to [Firebase Console](https://console.firebase.google.com) → New Project.
 
-Email/Password
-4. Create Firestore Database
-Go to:
+### Step 2 — Add a Web App
+**Project Settings → Your apps → Add Web App** → copy config values into your `.env`.
 
-txt
+### Step 3 — Enable Authentication
+**Authentication → Sign-in method → Enable: Email/Password**
 
-Firebase Console -> Firestore Database
-Recommended setup:
+### Step 4 — Create Firestore Database
+**Firestore Database → Create Database**
+- Standard edition
+- Region: Asia South (closest to India)
+- Start in **Production mode**
 
-Standard edition
-Region closest to India if available
-Start in Production mode
-5. Publish Firestore Rules
-Use the rules from firestore.rules.
+### Step 5 — Publish Firestore Rules
 
-Recommended rules:
-
-txt
-
+```
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create: if request.auth != null && request.auth.uid == uid;
@@ -222,74 +173,61 @@ service cloud.firestore {
       allow write: if request.auth != null &&
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
     }
+
   }
 }
-Installation
-Clone the repository and install dependencies:
+```
 
-bash
+---
 
-git clone https://github.com/your-username/JewelQR.git
-cd JewelQR
-npm install
-Run the Project Locally
-Start the development server:
+## 🌱 Development Seed Data
 
-bash
+In **development mode**, the login page includes a **"Seed Database"** button.
 
-npm run dev
-Build for production:
+Click it **once** to create:
+- 1 Admin user & 1 Staff user
+- Default pricing rates
+- 3 sample jewelry items
 
-bash
+> ⚠️ Default seed credentials are defined in `src/firebase/seedData.js`. **Do not expose these in production or public repositories.**
 
-npm run build
-Preview the production build:
+---
 
-bash
+## 🗺 Routing Structure
 
-npm run preview
-Development Seed Data
-In development mode, the login page includes a Seed Database button.
+```
+/                   → Redirect to /login
+/login              → Login page (Admin & Staff)
+/admin/dashboard    → Admin dashboard
+/admin/rates        → Rate management
+/staff/panel        → Staff panel
+/scan               → Public scan page
+/scan/:sku          → Public scan page with preloaded SKU
+*                   → Redirect to /login
+```
 
-Click it once to create:
+---
 
-1 Admin user
-1 Staff user
-Default rates
-3 Sample jewelry items
-Default Credentials
-txt
+## 🔐 Authentication Flow
 
-Admin
-Email: admin@jewelqr.com
-Password: admin123
-txt
-
-Staff
-Email: staff@jewelqr.com
-Password: staff123
-Routing Structure
-txt
-
-/                   -> Redirect to /login
-/login              -> Login page
-/admin/dashboard    -> Admin dashboard
-/admin/rates        -> Admin rate management
-/staff/panel        -> Staff panel
-/scan               -> Public scan page
-/scan/:sku          -> Public scan page with preloaded SKU
-*                   -> Redirect to /login
-Authentication Flow
-Admin and Staff both log in via /login
+```
+User submits login
+      ↓
 Firebase Auth verifies email/password
-Firestore users/{uid} document determines role
-Admin is redirected to /admin/dashboard
-Staff is redirected to /staff/panel
-Customer pages are public and do not require login
-Firestore Data Model
-users
-js
+      ↓
+Firestore users/{uid}.role is read
+      ↓
+Admin ──→ /admin/dashboard
+Staff ──→ /staff/panel
+Customer pages are fully public (no login required)
+```
 
+---
+
+## 🗃 Firestore Data Model
+
+### `users`
+```js
 {
   uid: string,
   username: string,
@@ -297,182 +235,168 @@ js
   role: "admin" | "staff",
   createdAt: timestamp
 }
-jewelryItems
-js
+```
 
+### `jewelryItems`
+```js
 {
   sku: string,
   category: string,
-  goldPurity: string,
-  goldWeight: number,
+  goldPurity: string,        // e.g. "22K"
+  goldWeight: number,        // in grams
   hasDiamond: boolean,
   diamonds: [
-    {
-      type: string,
-      source: string,
-      caratWeight: number
-    }
+    { type: string, source: "Real" | "CVD", caratWeight: number }
   ],
   createdBy: string,
   createdAt: timestamp,
   qrData: string
 }
-rates/current
-js
+```
 
+### `rates/current`
+```js
 {
   goldRate: number,
   realDiamondRate: number,
   cvdDiamondRate: number,
-  makingCharges: number,
+  makingCharges: number,     // percentage
   taxPercentage: number,
   lastUpdated: timestamp,
   updatedBy: string
 }
-Price Calculation Logic
-Jewelry pricing is calculated using:
+```
 
-Gold weight
-Gold purity multiplier
-Real or CVD diamond rates
-Making charges percentage
-Tax percentage
-Implemented in:
+---
 
-txt
+## 🧮 Price Calculation
 
-src/utils/priceCalculator.js
-Currency formatting uses:
+Pricing is calculated using: **gold weight × purity multiplier + diamond value + making charges + tax**
 
-js
+Implemented in `src/utils/priceCalculator.js`.
 
-new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR'
-}).format(value)
-SKU Generation
-SKU format:
+Currency formatted with:
+```js
+new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(value)
+```
 
-txt
+---
 
+## 🏷 SKU Format
+
+```
 JQ-YYYY-XXXXX
-Example:
+Example: JQ-2026-00042
+```
 
-txt
+Implemented in `src/utils/skuGenerator.js`.
 
-JQ-2026-00042
-Implemented in:
+---
 
-txt
+## 📦 QR Code Payload
 
-src/utils/skuGenerator.js
-Validation Rules
-Implemented in:
+Compact JSON embedded in each QR code to reduce density:
 
-txt
-
-src/utils/validators.js
-Rules include:
-
-Gold weight must be greater than 0
-Gold weight above 500g gives warning but is allowed
-Carat weight must be greater than 0 and at most 50
-Gold rate must be positive
-Diamond rate must be positive if required
-Password minimum length is 6
-All required fields show inline validation errors
-QR Data Format
-QR code payload uses compact JSON to reduce density:
-
-json
-
+```json
 {
   "sku": "JQ-2026-00042",
   "cat": "Gold Ring",
   "purity": "22K",
   "wt": 5.2,
   "diamonds": [
-    {
-      "type": "Round",
-      "src": "Real",
-      "ct": 0.4
-    }
+    { "type": "Round", "src": "Real", "ct": 0.4 }
   ]
 }
-Deployment on Vercel
-1. Push to GitHub
-Make sure your project is pushed to GitHub and .env is excluded from version control.
+```
 
-2. Import Project into Vercel
-Go to Vercel
-Sign in with GitHub
-Import your repository
-3. Configure Build Settings
-Recommended Vercel settings:
+---
 
-Framework Preset: Vite
-Install Command: npm install
-Build Command: npm run build
-Output Directory: dist
-4. Add Environment Variables
-Add these in Vercel Project Settings:
+## 🚀 Deployment — Vercel
 
-VITE_FIREBASE_API_KEY
-VITE_FIREBASE_AUTH_DOMAIN
-VITE_FIREBASE_PROJECT_ID
-VITE_FIREBASE_STORAGE_BUCKET
-VITE_FIREBASE_MESSAGING_SENDER_ID
-VITE_FIREBASE_APP_ID
-5. Add Authorized Domain in Firebase
-After deployment, go to:
+### 1. Push to GitHub
+Ensure `.env` is in `.gitignore` and **never committed**.
 
-txt
+### 2. Import into Vercel
+Go to [vercel.com](https://vercel.com) → Sign in with GitHub → Import your repo.
 
-Firebase Console -> Authentication -> Settings -> Authorized domains
-Add your Vercel domain, for example:
+### 3. Build Settings
 
-txt
+| Setting | Value |
+|---------|-------|
+| Framework Preset | Vite |
+| Install Command | `npm install` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
 
+### 4. Add Environment Variables
+Add all six `VITE_FIREBASE_*` variables in **Vercel → Project Settings → Environment Variables**.
+
+### 5. Authorize Domain in Firebase
+**Firebase Console → Authentication → Settings → Authorized Domains → Add:**
+```
 your-project.vercel.app
-Important Security Notes
-Never commit .env
-Keep .env inside .gitignore
-Publish Firestore rules in Firestore Database, not Realtime Database
-Restrict access to admin-only actions using role checks
-Add your deployed domain to Firebase Authentication authorized domains
-Recommended .gitignore
-gitignore
+```
 
-node_modules
-dist
+---
+
+## 🔒 Security Notes
+
+- **Never commit `.env`** — keep it in `.gitignore`
+- Firestore rules enforce role-based access server-side
+- Admin-only mutations are validated in Firestore rules, not just the UI
+- Seed credentials must be changed before any production use
+- Always add your deployed domain to Firebase's Authorized Domains list
+
+### Recommended `.gitignore`
+```
+node_modules/
+dist/
 .env
-.vscode
-Future Improvements
-Better bundle splitting for smaller production chunks
-Inventory export to CSV or PDF
-Advanced analytics dashboard
-Customer-facing hosted scan landing page enhancements
-Multi-store / branch support
-Role management from admin dashboard
-Custom printable product tags
-Authors
-Rishit Chaudhary — 23BCT0157
-Siddharth Verma — 23BCT0159
-Sarthak — 23BCI0139
-Academic Information
-Faculty: Dr. Thanuja R
-Course: BCSE301P
-Institution: VIT Vellore
-Semester: Winter Semester 2025-26
-License
-This project is intended for academic, demonstration, and business workflow use.
+.vscode/
+```
 
+---
 
+## 🔮 Future Improvements
 
-If you want, I can also give you a more polished README version with:
-- shields.io badges
-- live demo section
-- screenshots section
-- feature cards
-- animated GIF placeholders
-- cleaner GitHub presentation style
+- [ ] Inventory export to CSV / PDF
+- [ ] Advanced analytics dashboard
+- [ ] Multi-store / branch support
+- [ ] Role management from admin panel
+- [ ] Custom printable product tags
+- [ ] Better production bundle splitting
+
+---
+
+## 👥 Authors
+
+| Name | ID |
+|------|----|
+| Rishit Chaudhary | 23BCT0157 |
+| Siddharth Verma | 23BCT0159 |
+| Sarthak Miglani | 23BCI0139 |
+
+---
+
+## 🎓 Academic Information
+
+| Field | Detail |
+|-------|--------|
+| Faculty | Dr. Thanuja R |
+| Course | BCSE301P — Web Technologies |
+| Institution | VIT Vellore |
+| Semester | Winter Semester 2025–26 |
+
+---
+
+## 📄 License
+
+This project is intended for **academic, demonstration, and business workflow use**.
+
+---
+
+<div align="center">
+
+*Built with precision and a little bit of gold dust. ✦*
+
+</div>
